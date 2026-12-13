@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${maestro ? 'Registrar maestro | EventoITCH' : (inicial ? 'Configurar administrador | EventoITCH' : 'Cuenta de usuario | EventoITCH')}"></title><link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head><body class="cuentas"><main><header th:replace="~{fragmentos/menu :: menu}"></header><section class="registro-tarjeta acceso-tarjeta"><span class="acceso-antetitulo" th:text="${administrando ? 'ADMINISTRACIÓN DE CUENTAS' : 'CONFIGURACIÓN INICIAL'}"></span><h1 th:text="${maestro ? 'Registrar maestro' : (inicial ? 'Configurar primer administrador' : 'Cuenta de usuario')}"></h1>
+<p class="error" th:if="${error}" th:text="${error}"></p><p class="aviso" th:if="${mensaje}" th:text="${mensaje}"></p>
+<form class="panel formulario-datos" method="post" th:action="@{${destino}}" th:object="${usuario}">
+<input th:if="${administrando and usuario.id != null}" type="hidden" th:field="*{id}">
+<label>Nombre</label><input th:field="*{nombre}" required maxlength="100">
+<label>Apellidos</label><input th:field="*{apellidos}" required maxlength="150">
+<label th:text="${maestro ? 'RFC' : 'Número de control o identificador'}"></label><input th:field="*{numeroControl}" required maxlength="30">
+<label>Correo</label><input th:field="*{email}" type="email" required maxlength="254">
+<label>Teléfono</label><input th:field="*{telefono}" maxlength="20">
+<label>Usuario de acceso</label><input name="username" th:value="${username}" required minlength="3" maxlength="80" autocomplete="username">
+<label th:text="${usuario.id != null} ? 'Nueva contraseña (vacía para conservar)' : 'Contraseña'"></label>
+<input name="password" type="password" th:required="${usuario.id == null}" minlength="8" maxlength="60" autocomplete="new-password">
+<div th:if="${administrando and !maestro}"><label>Tipo de usuario</label>
+<select name="tipoId" required><option th:each="t : ${tipos}" th:value="${t.id}" th:text="${t.nombre}"
+th:selected="${usuario.tipoUsuario != null and usuario.tipoUsuario.id == t.id}"></option></select></div>
+<button th:text="${maestro ? 'Registrar maestro' : (inicial ? 'Crear administrador' : 'Guardar')}"></button>
+</form><p class="acceso-pie"><a th:href="${administrando} ? @{/usuario} : @{/login}">Volver</a></p></section></main></body></html>

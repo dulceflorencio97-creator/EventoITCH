@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detalle de la categoría | EventoITCH</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<!-- Presenta los datos del registro sin permitir cambios. -->
+<main>
+<header th:replace="~{fragmentos/menu :: menu}"></header>
+<h1>Detalle de la categoría</h1>
+<section class="panel">
+<dl>
+<dt>ID</dt>
+<dd th:text="${categoria.id}"></dd>
+<dt>Nombre</dt>
+<dd th:text="${categoria.nombre}"></dd>
+<dt>Descripción</dt>
+<dd th:text="${categoria.descripcion}"></dd>
+<dt>Color</dt>
+<dd th:text="${categoria.colorIdentificador}"></dd>
+<dt>Estatus</dt>
+<dd th:text="${categoria.estatus} ? 'Activo' : 'Inactivo'"></dd>
+</dl>
+</section>
+<p><a th:href="@{/categoria/listarcategoria}">Volver al listado</a></p>
+</main>
+</body>
+</html>

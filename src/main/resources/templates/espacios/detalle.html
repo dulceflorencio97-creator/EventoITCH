@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detalle del espacio | EventoITCH</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<!-- Presenta los datos del registro sin permitir cambios. -->
+<main>
+<header th:replace="~{fragmentos/menu :: menu}"></header>
+<h1>Detalle del espacio</h1>
+<section class="panel">
+<dl>
+<dt>ID</dt>
+<dd th:text="${espacio.id}"></dd>
+<dt>Nombre</dt>
+<dd th:text="${espacio.nombre}"></dd>
+<dt>Tipo</dt>
+<dd th:text="${espacio.tipo}"></dd>
+<dt>Capacidad</dt>
+<dd th:text="${espacio.capacidad}"></dd>
+<dt>Ubicación</dt>
+<dd th:text="${espacio.ubicacionFisica}"></dd>
+<dt>Disponibilidad</dt>
+<dd th:text="${espacio.estadoOperativo}"></dd>
+<dt>Al aire libre</dt>
+<dd th:text="${espacio.esAlAireLibre} ? 'Sí' : 'No'"></dd>
+<dt>Foto</dt>
+<dd><img class="foto-espacio" th:if="${espacio.fotoLugar != null}" th:src="@{/espacio/foto/{id}(id=${espacio.id})}" alt="Foto del espacio"></dd>
+<dt>Estatus</dt>
+<dd th:text="${espacio.estatus} ? 'Activo' : 'Inactivo'"></dd>
+</dl>
+</section>
+<p><a th:href="@{/espacio/listarespacio}">Volver al listado</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clima | EventoITCH</title><link rel="stylesheet" th:href="@{/css/estilos.css}"></head>
+<body><main><header th:replace="~{fragmentos/menu :: menu}"></header><h1>Clima en Chilpancingo</h1>
+<p class="error" th:if="${clima.error != null}" th:text="${clima.error}"></p>
+<p th:if="${clima.actualizado != null}" th:text="${'Última consulta: '+#temporals.format(clima.actualizado,'dd/MM/yyyy HH:mm')}"></p>
+<section class="panel tabla"><p th:if="${#lists.isEmpty(clima.dias)}">Pronóstico no disponible.</p>
+<table th:unless="${#lists.isEmpty(clima.dias)}"><thead><tr><th>Fecha</th><th>Clima</th><th>Mínima</th><th>Máxima</th><th>Lluvia</th><th>Viento</th><th>Aviso preventivo</th></tr></thead>
+<tbody><tr th:each="d : ${clima.dias}"><td th:text="${#temporals.format(d.fecha,'dd/MM/yyyy')}"></td><td th:text="${d.descripcion}"></td><td th:text="${d.minima+' °C'}"></td><td th:text="${d.maxima+' °C'}"></td><td th:text="${d.lluvia+'%'}"></td><td th:text="${d.viento+' km/h'}"></td><td th:text="${d.alerta.isEmpty() ? 'Sin aviso' : d.alerta}"></td></tr></tbody></table></section>
+<p>Los avisos son preventivos para actividades al aire libre; no son alertas oficiales.</p>
+<p>Fuente: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Pronóstico de siete días, actualizado cada 15 minutos.</p>
+</main></body></html>

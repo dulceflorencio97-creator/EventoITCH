@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espacio | EventoITCH</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<!-- Captura los datos y los envía al controlador para validarlos y guardarlos. -->
+<main>
+<header th:replace="~{fragmentos/menu :: menu}">
+</header>
+<h1 th:text="${espacio.id == null} ? 'Crear espacio' : 'Editar espacio'">
+</h1>
+<p class="aviso" role="status" th:if="${mensaje}" th:text="${mensaje}">
+</p>
+<p class="error" role="alert" th:if="${error}" th:text="${error}">
+</p>
+<form class="panel formulario-datos" th:action="@{/espacio/guardar}" th:object="${espacio}" method="post" enctype="multipart/form-data">
+<input th:if="${espacio.id != null}" type="hidden" th:field="*{id}">
+<label for="nombre">Nombre</label>
+<input id="nombre" type="text" th:field="*{nombre}" required maxlength="150">
+<label for="tipo">Tipo</label>
+<select id="tipo" th:field="*{tipo}" required>
+<option value="AULA">AULA</option>
+<option value="AUDITORIO">AUDITORIO</option>
+<option value="CANCHA">CANCHA</option>
+<option value="LABORATORIO">LABORATORIO</option>
+</select>
+<label for="capacidad">Capacidad</label>
+<input id="capacidad" type="number" th:field="*{capacidad}" required min="1">
+<label for="ubicacionFisica">Ubicación física</label>
+<input id="ubicacionFisica" type="text" th:field="*{ubicacionFisica}" required maxlength="255">
+<label for="foto">Foto</label>
+<input id="foto" name="foto" type="file" accept="image/jpeg,image/png">
+<img class="foto-espacio" th:if="${espacio.fotoLugar != null}" th:src="@{/espacio/foto/{id}(id=${espacio.id})}" alt="Foto del espacio">
+<label for="estadoOperativo">Disponibilidad</label>
+<select id="estadoOperativo" th:field="*{estadoOperativo}" required>
+<option value="DISPONIBLE">DISPONIBLE</option>
+<option value="MANTENIMIENTO">MANTENIMIENTO</option>
+</select>
+<label>
+<input type="checkbox" th:field="*{esAlAireLibre}"> Está al aire libre</label>
+<label for="estatus">Estatus</label>
+<input id="estatus" type="text" th:value="${espacio.estatus} ? 'Activo' : 'Inactivo'" readonly>
+<div class="acciones">
+<button type="submit">Guardar</button>
+<a th:href="@{/espacio/listarespacio}">Cancelar</a>
+</div>
+</form>
+</main>
+</body>
+</html>

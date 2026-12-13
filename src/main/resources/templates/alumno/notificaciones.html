@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis notificaciones | EventoITCH</title><link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head><body><main><header th:replace="~{fragmentos/menu :: menu}"></header><h1>Mis notificaciones</h1>
+<p class="error" th:if="${error}" th:text="${error}"></p><p class="aviso" th:if="${mensaje}" th:text="${mensaje}"></p>
+<section class="panel"><p th:if="${#lists.isEmpty(avisos)}">No tienes notificaciones.</p>
+<table th:unless="${#lists.isEmpty(avisos)}"><thead><tr><th>Evento</th><th>Aviso</th><th>Fecha</th><th>Estado</th></tr></thead>
+<tbody><tr th:each="n : ${avisos}"><td th:text="${n.evento.titulo}"></td>
+<td><strong th:text="${n.titulo}"></strong><p th:text="${n.mensaje}"></p></td>
+<td th:text="${#temporals.format(n.fechaEnvio,'dd/MM/yyyy HH:mm')}"></td>
+<td><span th:if="${n.leido}">Leída</span><form th:unless="${n.leido}" method="post" th:action="@{${(rutaAvisos != null ? rutaAvisos : '/alumno/notificaciones/') + n.id}}"><button>Marcar como leída</button></form></td>
+</tr></tbody></table></section></main></body></html>

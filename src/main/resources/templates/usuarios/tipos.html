@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipos de usuario | EventoITCH</title><link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head><body><main><header th:replace="~{fragmentos/menu :: menu}"></header><h1>Tipos de usuario</h1>
+<p class="error" th:if="${error}" th:text="${error}"></p><p class="aviso" th:if="${mensaje}" th:text="${mensaje}"></p>
+<form class="panel" method="post" th:action="@{/tipo-usuario/guardar}">
+<label>Tipo</label><select name="nombre"><option>ESTUDIANTE</option><option>INVITADO</option><option>DOCENTE</option><option>ORGANIZADOR</option><option>ADMINISTRADOR</option></select>
+<button>Crear o reactivar</button></form>
+<section class="panel"><table><thead><tr><th>Tipo</th><th>Estatus</th><th>Acción</th></tr></thead>
+<tbody><tr th:each="t : ${tipos}"><td th:text="${t.nombre}"></td><td th:text="${t.estatus ? 'Activo' : 'Inactivo'}"></td>
+<td><form method="post" th:action="@{/tipo-usuario/{id}/estatus(id=${t.id})}">
+<input type="hidden" name="activo" th:value="${!t.estatus}"><button th:text="${t.estatus ? 'Desactivar' : 'Reactivar'}"></button>
+</form></td></tr></tbody></table></section></main></body></html>

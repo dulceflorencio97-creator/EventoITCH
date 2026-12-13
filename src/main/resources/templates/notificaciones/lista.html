@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notificaciones | EventoITCH</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body><main>
+<header th:replace="~{fragmentos/menu :: menu}"></header>
+<h1>Notificaciones</h1>
+<section class="panel">
+<p th:if="${#lists.isEmpty(avisos)}">No hay notificaciones.</p>
+<div class="tabla" th:unless="${#lists.isEmpty(avisos)}">
+<table>
+<thead><tr><th>Evento</th><th>Estudiante</th><th>Aviso</th><th>Fecha</th><th>Estado</th></tr></thead>
+<tbody>
+<tr th:each="n : ${avisos}">
+<td><a th:href="@{/participacion/{id}(id=${n.evento.id})}" th:text="${n.evento.titulo}"></a></td>
+<td th:text="${n.inscripcion != null ? n.inscripcion.estudiante : n.destinatario.nombre}"></td>
+<td><strong th:text="${n.titulo}"></strong><p th:text="${n.mensaje}"></p></td>
+<td th:text="${#temporals.format(n.fechaEnvio, 'dd/MM/yyyy HH:mm')}"></td>
+<td>
+<span th:if="${n.leido}">Leída</span>
+<form th:unless="${n.leido}" method="post" th:action="@{/notificaciones/leida/{id}(id=${n.id})}">
+<button type="submit">Marcar como leída</button>
+</form>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main></body>
+</html>

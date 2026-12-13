@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserva | EventoITCH</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<!-- Captura los datos y los envía al controlador para validarlos y guardarlos. -->
+<main>
+<header th:replace="~{fragmentos/menu :: menu}">
+</header>
+<h1 th:text="${agenda.id == null} ? 'Crear reserva' : 'Editar reserva'">
+</h1>
+<p class="aviso" role="status" th:if="${mensaje}" th:text="${mensaje}">
+</p>
+<p class="error" role="alert" th:if="${error}" th:text="${error}">
+</p>
+<form class="panel formulario-datos" th:action="@{/agenda/guardar}" th:object="${agenda}" method="post">
+<input th:if="${agenda.id != null}" type="hidden" th:field="*{id}">
+<label for="eventoId">Evento y espacio</label>
+<select id="eventoId" th:field="*{evento.id}" required>
+<option value="">Selecciona un evento</option>
+<option th:each="e : ${eventos}" th:value="${e.id}" th:attr="data-espacio=${e.espacio.id}" th:text="${e.titulo + ' · ' + e.espacio.nombre}">
+</option>
+</select>
+<label for="espacioId">Espacio</label><select id="espacioId" th:field="*{espacio.id}" required><option value="">Selecciona un espacio</option><option th:each="s : ${espacios}" th:value="${s.id}" th:text="${s.nombre}"></option></select><label for="fecha" th:text="${agenda.id == null} ? 'Desde el día' : 'Fecha'">Desde el día</label>
+<input id="fecha" type="date" th:field="*{fecha}" required>
+<div th:if="${agenda.id == null}"><label for="fechaHasta">Hasta el día</label>
+<input id="fechaHasta" type="date" th:field="*{fechaHasta}" required>
+<p class="nota">Se reservará una sesión diaria con el mismo horario, incluyendo ambas fechas. Los fines de semana deben estar habilitados en Calendario.</p></div>
+<label for="horaInicio">Hora inicial</label>
+<input id="horaInicio" type="time" th:field="*{horaInicio}" required>
+<label for="horaFin">Hora final</label>
+<input id="horaFin" type="time" th:field="*{horaFin}" required>
+<label for="estatus">Estatus</label>
+<input id="estatus" type="text" th:value="${agenda.estatus} ? 'Activo' : 'Inactivo'" readonly>
+<div class="acciones">
+<button type="submit">Guardar</button>
+<a th:href="@{/agenda/listaragenda}">Cancelar</a>
+</div>
+</form>
+</main>
+<script>const evento=document.getElementById("eventoId"), espacio=document.getElementById("espacioId"); evento.addEventListener("change",()=>{espacio.value=evento.selectedOptions[0].dataset.espacio||"";});</script></body>
+</html>
+

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alertas de clima | EventoITCH</title><link rel="stylesheet" th:href="@{/css/estilos.css}"></head><body><main><header th:replace="~{fragmentos/menu :: menu}"></header>
+<h1>Alertas de clima</h1><p class="aviso" th:if="${mensaje}" th:text="${mensaje}"></p><p class="error" th:if="${error}" th:text="${error}"></p>
+<p class="error" th:if="${clima.error != null}" th:text="${clima.error}"></p>
+<p>Avisos preventivos para eventos al aire libre en Chilpancingo durante los próximos siete días. Se considera lluvia del 60% o más, viento de 40 km/h o más, o tormenta.</p>
+<section class="panel tabla"><p th:if="${#lists.isEmpty(alertas)}">No hay avisos disponibles con el pronóstico consultado.</p>
+<table th:unless="${#lists.isEmpty(alertas)}"><thead><tr><th>Evento</th><th>Fecha</th><th>Espacio</th><th>Aviso</th><th>Acción</th></tr></thead><tbody>
+<tr th:each="a : ${alertas}"><td th:text="${a.sesion.evento.titulo}"></td><td th:text="${#temporals.format(a.sesion.fecha,'dd/MM/yyyy')}"></td><td th:text="${a.sesion.espacio.nombre}"></td><td th:text="${a.motivo}"></td><td><form method="post" th:action="@{/organizador/alertas/{id}(id=${a.sesion.id})}"><button>Notificar inscritos</button></form></td></tr>
+</tbody></table></section><p><a th:href="@{/clima}">Ver pronóstico</a> · Fuente: <a href="https://open-meteo.com/">Open-Meteo</a>. No son alertas oficiales.</p></main></body></html>

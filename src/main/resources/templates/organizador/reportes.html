@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reportes | EventoITCH</title><link rel="stylesheet" th:href="@{/css/estilos.css}"></head><body><main><header th:replace="~{fragmentos/menu :: menu}"></header><h1>Reportes</h1>
+<form class="panel" method="get" th:action="@{/organizador/reportes}"><label>Evento</label><select name="eventoId" required><option value="">Selecciona un evento</option><option th:each="e : ${eventos}" th:value="${e.id}" th:text="${e.titulo}" th:selected="${eventoId == e.id}"></option></select><button>Consultar</button></form>
+<section class="panel tabla" th:if="${reporte != null}"><h2 th:text="${reporte.evento.titulo}"></h2>
+<p th:text="${'Inscritos: '+reporte.inscritos+' · En espera: '+reporte.espera+' · Cancelados: '+reporte.cancelados+' · Asistentes: '+reporte.presentes}"></p>
+<p><a class="boton" th:href="@{/organizador/reportes/{id}/csv(id=${reporte.evento.id})}">Descargar para Excel (CSV)</a></p>
+<p th:if="${#lists.isEmpty(reporte.filas)}">No hay inscripciones.</p><table th:unless="${#lists.isEmpty(reporte.filas)}"><thead><tr><th>Número de control o RFC</th><th>Nombre</th><th>Inscripción</th><th>Asistencia</th><th>Entrada</th><th>Asistencia por días</th></tr></thead><tbody>
+<tr th:each="f : ${reporte.filas}"><td th:text="${f.inscripcion.matricula}"></td><td th:text="${f.inscripcion.estudiante}"></td><td th:text="${f.inscripcion.estado}"></td><td th:text="${f.asistencia != null ? 'Presente' : f.inscripcion.estado == 'INSCRITO' ? 'Sin asistencia registrada' : 'No aplica'}"></td><td th:text="${f.asistencia != null ? #temporals.format(f.asistencia.fechaHoraEntrada,'dd/MM/yyyy HH:mm') : '—'}"></td><td th:text="${#numbers.formatDecimal(f.porcentaje,1,1)+'% / mínimo '+reporte.evento.porcentajeAsistencia+'%'}"></td></tr>
+</tbody></table></section></main></body></html>

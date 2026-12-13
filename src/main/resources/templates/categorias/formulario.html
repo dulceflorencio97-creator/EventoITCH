@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Categoría | EventoITCH</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<!-- Captura los datos y los envía al controlador para validarlos y guardarlos. -->
+<main class="formulario">
+<header th:replace="~{fragmentos/menu :: menu}">
+</header>
+<h1 th:text="${categoria.id == null} ? 'Nueva categoría' : 'Editar categoría'">
+</h1>
+
+<p class="error" role="alert" th:if="${error}" th:text="${error}">
+</p>
+<form class="panel" th:action="@{/categoria/guardar}" method="post" th:object="${categoria}">
+<input type="hidden" th:if="${categoria.id != null}" th:field="*{id}">
+<label for="nombre">Nombre</label>
+<input id="nombre" type="text" th:field="*{nombre}" required maxlength="100" placeholder="Por ejemplo, Académico">
+<label for="descripcion">Descripción</label>
+<textarea id="descripcion" th:field="*{descripcion}" rows="5" maxlength="5000">
+</textarea>
+<label for="colorIdentificador">Color</label>
+<input id="colorIdentificador" type="color" th:field="*{colorIdentificador}" required>
+
+<label for="estatus">Estatus</label>
+<input id="estatus" type="text" th:value="${categoria.estatus} ? 'Activo' : 'Inactivo'" readonly>
+<div class="acciones">
+<button type="submit">Guardar categoría</button>
+<a th:href="@{/categoria/listarcategoria}">Cancelar</a>
+</div>
+</form>
+</main>
+</body>
+</html>

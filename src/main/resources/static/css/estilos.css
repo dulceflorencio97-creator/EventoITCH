@@ -1,0 +1,133 @@
+/* Presentación general de las páginas, los formularios y los listados. */
+:root{font-family:system-ui,sans-serif;color:#17243b;background:#f3f6fa;line-height:1.5}*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:28px}header{display:flex;gap:24px;align-items:center;margin-bottom:38px;color:#536176}.marca{font-size:24px;font-weight:800;color:#173b70;text-decoration:none}.encabezado{display:flex;justify-content:space-between;gap:20px;align-items:center}h1{font-size:32px;margin:0}h2{font-size:20px;margin-top:0}p{color:#536176}a{color:#164d91}button,.boton{background:#164d91;color:white;border:0;border-radius:7px;padding:11px 18px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.boton:hover{background:#10386a}.secundario{background:#e9eef5;color:#263f60}.secundario:hover{background:#d6e1ef}nav{display:flex;gap:12px;margin:26px 0 18px}nav a{padding:8px 16px;text-decoration:none;border-radius:7px}.seleccionado{background:#dce8f8;font-weight:700}.panel{background:white;border:1px solid #dce3ed;border-radius:12px;padding:24px}.tabla{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:14px 10px;border-bottom:1px solid #e4e9f0;vertical-align:top}th{color:#526076;font-size:14px}.descripcion{white-space:pre-wrap;overflow-wrap:anywhere;max-width:400px}.acciones{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.acciones form{margin:0}.aviso{background:#e4f4ea;color:#165a32;padding:14px;border-radius:8px}.error{background:#fce9e9;color:#8c2020;padding:14px;border-radius:8px}.nota{font-size:14px}.formulario{max-width:750px}label{display:block;font-weight:600;margin:18px 0 7px}input[type=text],textarea{width:100%;padding:12px;border:1px solid #9aa9bc;border-radius:6px;font:inherit}input[type=color]{width:80px;height:44px;margin-bottom:22px}textarea{resize:vertical}:focus-visible{outline:3px solid #e6a700;outline-offset:3px}@media(max-width:650px){main{padding:18px}header,.encabezado{align-items:flex-start;flex-direction:column;gap:12px}header span{display:none}.panel{padding:16px}th,td{padding:10px}h1{font-size:28px}}
+
+.menu-principal{flex-wrap:wrap;justify-content:space-between;margin-bottom:28px}.menu-principal nav{margin:0;flex-wrap:wrap}.filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:22px}.filtros label{margin-top:0}.filtros input{width:100%;padding:10px;border:1px solid #9aa9bc;border-radius:6px;font:inherit}.filtros .acciones{align-self:end}.formulario-datos{max-width:720px;margin-top:22px}.formulario-datos .acciones{margin-top:24px}select,input[type=number],input[type=date],input[type=time]{padding:11px;border:1px solid #9aa9bc;border-radius:6px;font:inherit}select{width:100%}.formulario-datos input:not([type=checkbox]):not([type=hidden]){width:100%}dt{font-weight:700;margin-top:14px}dd{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}td{overflow-wrap:anywhere}.tabla .acciones{min-width:140px}table{font-size:14px}@media(max-width:650px){.menu-principal{gap:8px}.menu-principal nav{gap:0}.menu-principal nav a{padding:7px 10px}}
+
+/* Tamaños de las fotografías del formulario y del listado. */
+.foto-espacio{display:block;max-width:280px;max-height:200px;object-fit:contain;margin-top:12px}.foto-miniatura{width:90px;height:65px;object-fit:cover;border-radius:5px}
+
+/* Colores de los botones Ver, Editar y Eliminar. */
+.enlace-notificaciones{display:inline-flex;align-items:center;justify-content:center}.enlace-notificaciones svg{display:block}
+.acciones .boton,.acciones button{padding:8px 12px;font-size:14px}.boton-ver{background:#23633b}.boton-ver:hover{background:#194b2c}.boton-editar{background:#164d91}.boton-eliminar{background:#a32929}.boton-eliminar:hover{background:#7c2020}
+
+/* Tarjetas de participantes y formularios desplegables. */
+.participacion .subtitulo{margin:0 0 4px;font-size:14px}.participacion h1{font-size:30px}.participacion .encabezado{margin-bottom:24px}.alta-participante{margin-bottom:28px}.participacion summary{cursor:pointer;font-weight:600}.participacion summary:focus-visible{outline:3px solid #e6a700;outline-offset:4px}.encabezado-lista,.identidad-participante,.avance-titulo{display:flex;justify-content:space-between;gap:16px;align-items:center}.encabezado-lista{margin-bottom:12px}.encabezado-lista h2{margin:0}.encabezado-lista>span{color:#536176;font-size:14px}.tarjeta-participante{margin-bottom:18px;padding:24px}.identidad-participante h3{font-size:21px;margin:0 0 4px;overflow-wrap:anywhere}.dato-control{font-size:14px;margin:0}.etiqueta{font-size:13px;font-weight:600;padding:6px 12px;border-radius:20px;white-space:nowrap}.confirmado{color:#176340;background:#e5f4eb}.espera{color:#805300;background:#fff2cf}.cancelado{color:#606873;background:#edf0f3}.resumen-participante{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:32px;margin-top:22px}.avance-asistencia{max-width:500px}.avance-asistencia progress{width:100%;height:12px;accent-color:#236a9e;margin:10px 0 0}.avance-asistencia p{font-size:13px;margin:7px 0}.participacion .estado-vacio{font-size:13px;color:#5c6879;margin:10px 0;line-height:1.6}.acciones-principales{display:flex;flex-direction:column;align-items:stretch;gap:10px}.acciones-principales form{margin:0}.acciones-principales>form>button,.acciones-principales>details>summary{width:100%;text-align:center}.acciones-principales summary.boton::marker{content:""}.participacion .formulario-accion{margin-top:16px;display:grid;gap:12px;max-width:720px}.participacion .formulario-accion label{margin:0;font-size:14px}.participacion .formulario-accion input,.participacion .formulario-accion select{width:100%;padding:11px 12px;border:1px solid #abb8c9;border-radius:7px;font:inherit;min-width:0;background:white}.participacion .formulario-accion button{justify-self:start;margin-top:4px}.campos-dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}.campos-dos>div{display:grid;gap:8px;align-content:start}.gestiones-participante{border-top:1px solid #e4e9f0;margin-top:22px;padding-top:8px}.gestiones-participante>details{padding:12px 0;border-bottom:1px solid #edf0f4}.gestiones-participante>details>summary{font-size:14px;color:#164d91}.gestiones-participante>details[open]{padding-bottom:18px}.gestiones-participante .estado-vacio{margin-bottom:0}.cancelar-inscripcion{margin-top:14px}.participacion .enlace-peligro{background:transparent;color:#a32929;padding:4px 0;font-size:14px}.participacion .enlace-peligro:hover{text-decoration:underline;background:transparent}.opcion-secundaria{margin-top:18px;padding-top:16px;border-top:1px solid #e4e9f0}.opcion-secundaria summary{font-size:14px;color:#536176}.historial-asistencia{margin-top:12px;font-size:13px}.historial-asistencia ul{list-style:none;padding:0;margin:10px 0}.historial-asistencia li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #edf0f4}.bloque-secundario{margin-top:18px}.participacion button:disabled{opacity:.5;cursor:not-allowed}@media(max-width:700px){.resumen-participante,.campos-dos{grid-template-columns:1fr}.identidad-participante{align-items:flex-start;flex-direction:column;gap:10px}.resumen-participante{gap:18px}.tarjeta-participante{padding:18px}.avance-asistencia{max-width:none}.participacion .encabezado{flex-direction:column;align-items:flex-start}.participacion .formulario-accion button{width:100%}}
+
+/* Acceso y alta de cuentas: estilos limitados a estas pantallas. */
+.cuentas{background:radial-gradient(ellipse at 10% 5%,#e2edf9 0,transparent 50%),#f5f7fb;min-height:100vh}
+.cuentas main{max-width:1200px;padding:32px 36px 56px}
+.cuentas .menu-principal{margin-bottom:48px}
+.cuentas .marca{letter-spacing:-1px;font-size:27px}
+.acceso-layout{display:grid;grid-template-columns:1fr 1fr;border:1px solid #dce5f0;border-radius:24px;overflow:hidden;background:white;box-shadow:0 22px 65px #183d7010;min-height:570px}
+.acceso-presentacion{position:relative;overflow:hidden;padding:54px 44px;background:linear-gradient(145deg,#102b50,#164d80);color:white;display:flex;flex-direction:column;justify-content:center}
+.acceso-presentacion:after{content:"";position:absolute;width:320px;height:320px;border:1px solid #ffffff12;border-radius:50%;right:-190px;bottom:-140px;box-shadow:0 0 0 45px #ffffff05,0 0 0 90px #ffffff03;pointer-events:none}
+.acceso-etiqueta{font-size:11px;letter-spacing:2.5px;font-weight:700;color:#a9d4ef}
+.acceso-presentacion h2{font-size:36px;line-height:1.2;letter-spacing:-1px;margin:24px 0 18px}
+.acceso-presentacion>p{color:#c7d7e9;font-size:15px;max-width:340px;margin:0;line-height:1.8}
+.acceso-agenda{display:flex;align-items:center;gap:14px;padding:20px 0;margin-top:30px;border-top:1px solid #ffffff25;border-bottom:1px solid #ffffff25}
+.agenda-icono{display:grid;place-items:center;flex-shrink:0;width:48px;height:48px;border:1px solid #ffffff40;border-radius:13px;color:#ccecff;font-size:12px;font-weight:800;background:#ffffff0d}
+.acceso-agenda strong{font-size:14px}.acceso-agenda small{display:block;color:#b4c9de;font-size:12px;margin-top:5px}
+.acceso-pasos{display:grid;gap:14px;margin-top:30px;font-size:12px;color:#89b5d8}.acceso-pasos strong{color:#e2edf8;margin-left:12px;font-size:13px;font-weight:500}
+.acceso-tarjeta{padding:52px 46px;background:white}
+.acceso-antetitulo{display:block;font-size:10px;letter-spacing:1.8px;font-weight:800;color:#436b91;margin-bottom:12px}
+.cuentas h1{font-size:31px;letter-spacing:-.8px;line-height:1.25}
+.acceso-descripcion{margin:12px 0 26px;font-size:14px;color:#6a7b90}
+.cuentas .formulario-datos{padding:0;border:0;background:transparent;margin:24px 0 0;max-width:none;border-radius:0}
+.cuentas .formulario-datos label{font-size:13px;color:#314862;margin:18px 0 8px}
+.cuentas .formulario-datos input:not([type=hidden]),.cuentas .formulario-datos select{display:block;width:100%;min-height:47px;border:1px solid #cdd8e5;border-radius:9px;padding:11px 13px;background:#f8fafc;color:#17243b;font:inherit;font-size:14px;transition:border-color .15s,box-shadow .15s}
+.cuentas .formulario-datos input:focus,.cuentas .formulario-datos select:focus{border-color:#2869ad;box-shadow:0 0 0 3px #2869ad16;outline:2px solid transparent}
+.cuentas .formulario-datos button{width:100%;margin-top:28px;border-radius:9px;padding:13px 20px;font-weight:650;box-shadow:0 4px 10px #164d9118;display:flex;justify-content:center;gap:20px}
+.acceso-pie{font-size:13px;text-align:center;line-height:1.9;margin:26px 0 0;color:#6a7b90}.acceso-pie a{font-weight:650;text-underline-offset:4px}
+.registro-tarjeta{max-width:790px;margin:0 auto;border:1px solid #dce5f0;border-radius:22px;box-shadow:0 18px 55px #183d700c;border-top:4px solid #235b94}
+.cuenta-campos{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.cuenta-campos>div{min-width:0}.cuenta-ayuda{display:block;margin-top:7px;color:#6a7b90;font-size:12px}
+@media(max-width:850px){.cuentas main{padding:24px}.acceso-presentacion{padding:36px 28px}.acceso-presentacion h2{font-size:30px}.acceso-tarjeta{padding:36px 28px}}
+@media(max-width:650px){.cuentas main{padding:20px 16px 36px}.cuentas .menu-principal{margin-bottom:26px}.acceso-layout{grid-template-columns:1fr;border-radius:18px;min-height:0}.acceso-presentacion{padding:30px 26px}.acceso-presentacion h2{font-size:28px;margin:16px 0 12px}.acceso-agenda,.acceso-pasos{display:none}.acceso-tarjeta{padding:30px 24px}.cuentas h1{font-size:27px}.cuenta-campos{grid-template-columns:1fr}.registro-tarjeta{border-radius:16px}.cuentas .menu-principal{flex-direction:row;align-items:center}.cuentas .menu-principal nav{flex-wrap:wrap}}
+
+/* Identidad institucional del Tecnológico. */
+.cuentas{background:#f2f4f7}
+.acceso-layout{border-radius:12px;box-shadow:0 8px 28px #173b7009}
+.acceso-presentacion.acceso-institucional{background:#fff;color:#082f68;text-align:center;align-items:center;border-right:1px solid #e3e8ef;padding:36px}
+.acceso-institucional:after{display:none}
+.logo-tecnologico{display:block;width:170px;height:auto;max-width:100%;object-fit:contain}
+.acceso-institucional h2{font-size:25px;line-height:1.4;font-weight:700;letter-spacing:0;margin:22px 0 18px}
+.acceso-institucional>p{color:#082f68;font-size:19px;font-weight:700;margin:0}
+.institucion-servicio{display:block;font-size:13px;color:#58677c;margin-top:6px}
+.registro-institucion{display:flex;gap:18px;align-items:center;border-bottom:1px solid #e3e8ef;margin-bottom:26px;padding-bottom:20px;color:#082f68;font-weight:650;font-size:15px}
+.registro-institucion img{width:48px;height:auto;flex-shrink:0}
+.registro-institucion small{display:block;color:#637187;font-size:12px;font-weight:400;margin-top:5px}
+.registro-tarjeta{border-radius:12px}
+@media(max-width:650px){.acceso-presentacion.acceso-institucional{border-right:0;border-bottom:1px solid #e3e8ef;padding:24px}.logo-tecnologico{width:85px}.acceso-institucional h2{font-size:20px;margin:12px 0}.acceso-institucional>p{font-size:16px}.registro-institucion{gap:12px;font-size:13px}}
+
+/* Presentación institucional de todos los módulos. */
+:root{color:#21324a;background:#f2f4f7;font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+body{border-top:4px solid #082f68;min-height:100vh}
+main{max-width:1380px;padding:26px 36px 60px}
+.menu-principal{background:#fff;border:1px solid #dce3eb;border-top:3px solid #082f68;border-radius:10px;padding:20px 24px;gap:14px 20px;margin-bottom:36px;box-shadow:0 3px 12px #193a6505;justify-content:flex-start}
+.menu-principal .marca{display:flex;align-items:center;gap:14px;flex-shrink:0;text-decoration:none;font-size:24px;line-height:1.25;color:#082f68;letter-spacing:-.5px;margin-right:auto}
+.marca-escudo{display:block;width:42px;height:62px;object-fit:contain}
+.menu-principal .marca-texto{display:block}
+.marca-texto small{display:block;font-size:11px;letter-spacing:0;font-weight:500;color:#617086;margin-top:5px}
+.menu-principal .perfil-sistema{display:inline-block;color:#365476;background:#eef3f9;border:1px solid #dbe5f0;font-size:12px;border-radius:5px;padding:6px 10px}
+.menu-principal nav{display:flex;gap:4px;flex-wrap:wrap;margin:0;align-items:center}
+.menu-principal nav[aria-label="Módulos"],.menu-principal nav[aria-label="Estudiante"],.menu-principal nav:not([aria-label]){order:2;flex-basis:100%;border-top:1px solid #e8edf3;padding-top:14px}
+.menu-principal nav[aria-label="Clima y reportes"]{order:3;flex-basis:100%;padding-top:10px;border-top:1px solid #edf1f6}
+.menu-principal nav a{font-size:13px;font-weight:600;padding:8px 12px;border-radius:6px;color:#405470;text-decoration:none}
+.menu-principal nav a:hover,.menu-principal nav a:focus-visible{background:#edf3fa;color:#082f68}
+.menu-principal>a:not(.marca){font-size:13px;text-underline-offset:4px;font-weight:600}
+.menu-principal form{margin:0}.menu-principal form button{padding:8px 15px;font-size:13px;background:#eef3f9;color:#183f70;border:1px solid #d7e2ee}
+main>h1,.encabezado h1{font-size:30px;color:#132f54;letter-spacing:-.6px;line-height:1.3}
+main>h1{margin-bottom:24px}main>h1+h2{color:#536883;font-size:19px;margin-top:-12px;margin-bottom:24px}
+.encabezado{margin-bottom:24px;flex-wrap:wrap}
+h2{font-size:20px;color:#203d60;letter-spacing:-.2px}h3{color:#233e60}
+.panel{border:1px solid #dce3eb;border-radius:10px;padding:26px;background:white;box-shadow:0 3px 12px #193a6504}
+main>section.panel,main>form.panel{margin-top:20px;margin-bottom:24px}
+main>nav:not(.menu-principal){gap:6px;padding:5px;border:1px solid #dce3eb;border-radius:8px;background:#fff;width:fit-content;flex-wrap:wrap}
+main>nav a{font-size:13px;padding:8px 17px}.seleccionado{background:#e8f0fa;color:#123d72}
+.tabla{overflow-x:auto;max-width:100%}table{font-size:13px;line-height:1.6}
+thead{background:#f1f5fa}th{font-size:11px;color:#4e6480;font-weight:700;letter-spacing:.4px;padding:14px 13px;border-bottom:1px solid #dce4ef}
+td{padding:16px 13px;border-bottom:1px solid #e9edf3;color:#35465d}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8fafd}
+button,.boton{border-radius:7px;padding:10px 16px;font-size:14px;font-weight:600;background:#123e74;color:white;line-height:1.5;transition:background .15s}
+button:hover,.boton:hover{background:#092e5e}.boton-ver{background:#276047}.boton-ver:hover{background:#1b4935}.boton-editar{background:#164d91}.boton-eliminar{background:#a32929}.boton-eliminar:hover{background:#7c2020}.secundario{background:#e9eef5;color:#263f60}
+button:disabled{opacity:.55;cursor:not-allowed}a{text-underline-offset:3px}
+label{font-size:13px;font-weight:650;color:#344d6b;margin:18px 0 8px}
+input:not([type]),input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=search],input[type=url],select,textarea{width:100%;min-height:44px;padding:10px 12px;background:#fbfcfe;color:#21324a;border:1px solid #bccbda;border-radius:7px;font:inherit;font-size:14px;max-width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #2f6ba8;outline-offset:2px;border-color:#2f6ba8}
+input[type=checkbox],input[type=radio]{accent-color:#123e74;width:17px;height:17px;vertical-align:middle}
+input[type=file]{font-size:13px;max-width:100%}input[type=file]::file-selector-button{border:1px solid #c8d5e4;background:#eef3f9;color:#23486d;padding:9px 12px;border-radius:6px;margin-right:12px}
+form.panel>button,.formulario-datos>button{margin-top:22px}form.panel>button+a{margin-left:14px;font-size:13px}
+.filtros{align-items:end;background:#fff}.filtros label{margin-top:0}.filtros .acciones{gap:12px}.formulario-datos{max-width:800px}
+.formulario-datos .acciones{border-top:1px solid #e7edf4;padding-top:22px;margin-top:26px}
+.aviso,.error{font-size:14px;border-radius:7px;border:1px solid #bcdcc9;border-left:4px solid #327c50;padding:13px 17px}.error{border-color:#ebc7c7;border-left-color:#aa3939}
+dt{font-size:12px;color:#64748b;letter-spacing:.3px;margin-top:20px}dd{font-size:15px;color:#263d5b;padding-bottom:12px;border-bottom:1px solid #edf1f6}dd:last-child{border:0}
+.foto-miniatura{border:1px solid #dfe7f0}.foto-espacio{border:1px solid #dfe7f0;border-radius:8px}
+.participacion .tarjeta-participante{border-left:3px solid #c5d7eb}.participacion .encabezado{margin-bottom:24px}.participacion .encabezado h1{font-size:30px}
+.cuentas main{max-width:1200px}.cuentas .menu-principal{margin-bottom:34px}.cuentas .menu-principal .marca{font-size:24px}.cuentas .menu-principal .marca-texto{display:block}.cuentas .menu-principal .marca-texto small{font-size:11px}.cuentas .acceso-tarjeta h1{margin:0}
+@media(max-width:850px){main{padding:22px 22px 40px}.menu-principal{padding:18px;gap:12px}.menu-principal .marca{flex-shrink:1}.panel{padding:20px}.menu-principal nav a{padding:8px 10px}}
+@media(max-width:650px){main,.cuentas main{padding:16px 12px 32px}.menu-principal,.cuentas .menu-principal{flex-direction:row;align-items:center;padding:14px;gap:12px;margin-bottom:26px}.menu-principal .marca,.cuentas .menu-principal .marca{font-size:21px;gap:9px}.menu-principal .marca-texto{display:block}.marca-texto small{max-width:175px;font-size:10px}.marca-escudo{width:32px;height:48px}.menu-principal .perfil-sistema{display:inline-block;font-size:11px}.menu-principal nav{gap:2px;width:100%}.menu-principal nav a{padding:8px;font-size:12px}.menu-principal nav[aria-label="Módulos"],.menu-principal nav[aria-label="Estudiante"],.menu-principal nav:not([aria-label]){padding-top:10px}.panel{padding:16px;border-radius:8px}main>h1,.encabezado h1,.participacion .encabezado h1{font-size:25px}.encabezado{gap:14px}.filtros{grid-template-columns:1fr}.acciones{gap:10px}th,td{padding:12px 10px}table{font-size:12px}.tabla .acciones{min-width:140px}.cuentas .registro-tarjeta{padding:26px 20px}}
+@media(prefers-reduced-motion:reduce){button,.boton,input,select{transition:none}}
+
+/* Navegación lateral institucional. */
+body:has(.barra-lateral){border-top:0;padding-left:252px}
+body:has(.barra-lateral)>main{max-width:1500px;padding:38px 34px 60px}
+.barra-lateral{position:fixed;inset:0 auto 0 0;width:252px;z-index:30;margin:0;display:flex;flex-direction:column;align-items:stretch;gap:0;background:#0a326a;color:white;border-right:1px solid #062957;overflow-y:auto;overscroll-behavior:contain}
+.barra-lateral .marca{display:flex;align-items:center;gap:13px;background:white;color:#082f68;padding:24px 18px;text-decoration:none;flex-shrink:0;border-bottom:4px solid #c4d1e3;font-size:23px;letter-spacing:-.6px;line-height:1.2}
+.barra-lateral .marca-escudo{width:39px;height:58px;object-fit:contain}
+.barra-lateral .marca-texto{display:block}.barra-lateral .marca-texto small{color:#58667a;font-size:10px;font-weight:500;line-height:1.5;letter-spacing:0;margin-top:5px}
+.lateral-contenido{display:flex;flex-direction:column;padding:14px 12px 18px;flex:1}
+.barra-lateral .lateral-seccion{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#a9bfdc;margin:16px 12px 10px}
+.barra-lateral nav{display:flex;flex-direction:column;gap:4px;margin:0;width:100%}
+.barra-lateral nav a{display:flex;align-items:center;gap:13px;min-height:43px;padding:10px 13px;color:#e4edf9;text-decoration:none;font-size:13px;font-weight:500;border-radius:6px;line-height:1.4;border:1px solid transparent}
+.barra-lateral nav a:hover{background:#1c467b;color:white}
+.barra-lateral nav a[aria-current=page]{background:#f2f5fa;color:#0a326a;border-color:#dce6f3;font-weight:700;box-shadow:0 2px 5px #001c3b18}
+.lateral-simbolo{display:inline-grid;place-items:center;width:20px;flex-shrink:0;font-size:18px;line-height:1;color:inherit;font-family:"Segoe UI Symbol","Segoe UI",sans-serif}
+.barra-lateral a:focus-visible,.barra-lateral button:focus-visible{outline:2px solid #e8bf60;outline-offset:1px}
+.lateral-salir{padding-top:22px;margin-top:auto}.lateral-salir button{display:flex;justify-content:space-between;width:100%;padding:12px 14px;border:1px solid #ffffff35;border-radius:6px;background:transparent;color:#e4edf9;font-size:13px}.lateral-salir button:hover{background:#1c467b}
+.lateral-toggle{display:none}
+@media(max-width:900px){body:has(.barra-lateral){padding-left:0}body:has(.barra-lateral)>main{padding:108px 18px 36px}.barra-lateral{width:100%;height:auto;max-height:100dvh;bottom:auto;display:grid;grid-template-columns:1fr auto;align-items:center;overflow-y:auto;border-right:0;box-shadow:0 2px 10px #142b4d20}.barra-lateral .marca{padding:12px 18px;border-bottom:0;font-size:21px;background:#fff}.barra-lateral .marca-escudo{width:30px;height:45px}.barra-lateral .marca-texto small{font-size:9px;line-height:1.2}.barra-lateral .marca-texto{display:block}.barra-lateral .lateral-toggle{display:block;margin:12px;padding:9px 13px;font-size:13px;border:1px solid #ffffff66;background:transparent;color:white;white-space:nowrap}.lateral-contenido{display:none;grid-column:1/-1;max-height:calc(100dvh - 80px);overflow-y:auto}.lateral-contenido.abierto{display:flex}.lateral-salir{margin-top:12px;padding-top:12px}.barra-lateral .lateral-simbolo{display:inline-grid}}
+@media print{.barra-lateral{display:none!important}body:has(.barra-lateral){padding-left:0}body:has(.barra-lateral)>main{padding:0}}
+.barra-lateral svg.lateral-simbolo{height:20px;display:block}
+
+.seleccion-alumnos{margin-top:20px}.seleccion-alumnos .campos-dos{margin-bottom:18px}.lista-seleccion{max-height:360px;overflow:auto;border:1px solid #e1e7ef;border-radius:7px;margin-bottom:20px}.lista-seleccion thead{position:sticky;top:0;z-index:1}.seleccion-alumnos .nombre-seleccion{margin:0;cursor:pointer;font-size:13px}.alumno-elegible[hidden]{display:none}.seleccion-alumnos .acciones>span{font-size:13px;color:#536883}
+
+/* Registro de asistencia propia del alumno. */
+.asistencia-propia{display:grid;gap:10px;flex-basis:100%;max-width:380px}.asistencia-propia summary{cursor:pointer;font-size:14px;list-style:none}.asistencia-propia form{display:grid;gap:10px;padding:14px;background:#f3f6fa;border-radius:8px}.asistencia-propia label{margin:0;font-size:13px}.asistencia-propia input{font:inherit;min-width:0;width:100%;padding:10px;border:1px solid #abb8c9;border-radius:6px}.asistencia-propia button:disabled{opacity:.5;cursor:not-allowed}.asistencia-propia p{margin:0}.asistencia-propia summary::-webkit-details-marker{display:none}

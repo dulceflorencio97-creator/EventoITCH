@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usuarios | EventoITCH</title><link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head><body><main><header th:replace="~{fragmentos/menu :: menu}"></header><h1>Usuarios</h1>
+<p class="error" th:if="${error}" th:text="${error}"></p><p class="aviso" th:if="${mensaje}" th:text="${mensaje}"></p>
+<p><a class="boton" th:href="@{/usuario/nuevo}">Nuevo usuario</a>
+<a class="boton" th:href="@{/usuario/maestro/nuevo}">Registrar maestro</a>
+<a th:href="@{/tipo-usuario}">Tipos de usuario</a></p>
+<section class="panel tabla"><table>
+<thead><tr><th>Nombre</th><th>Identificador</th><th>Correo</th><th>Tipo</th><th>Estatus</th><th>Acciones</th></tr></thead>
+<tbody><tr th:each="u : ${usuarios}">
+<td th:text="${u.nombre + ' ' + u.apellidos}"></td><td th:text="${u.numeroControl}"></td>
+<td th:text="${u.email}"></td><td th:text="${u.tipoUsuario.nombre}"></td>
+<td th:text="${u.estatus ? 'Activo' : 'Inactivo'}"></td>
+<td><a th:href="@{/usuario/editar/{id}(id=${u.id})}">Editar</a>
+<form method="post" th:action="@{/usuario/{id}/estatus(id=${u.id})}">
+<input type="hidden" name="activo" th:value="${!u.estatus}">
+<button th:text="${u.estatus ? 'Desactivar' : 'Reactivar'}"></button></form></td>
+</tr></tbody></table></section></main></body></html>

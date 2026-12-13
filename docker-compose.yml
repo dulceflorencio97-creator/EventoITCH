@@ -1,0 +1,37 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: tspproyecto
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Configura MYSQL_ROOT_PASSWORD en .env}
+      MYSQL_USER: ${MYSQL_USER:-eventoitch_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Configura MYSQL_PASSWORD en .env}
+      TZ: America/Mexico_City
+    volumes:
+      - datos-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/tspproyecto?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Mexico_City
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-eventoitch_app}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:?Configura MYSQL_PASSWORD en .env}
+      EVENTOITCH_PUBLIC_URL: ${EVENTOITCH_PUBLIC_URL:-http://localhost:8096}
+      EVENTOITCH_DATOSPRUEBA: ${EVENTOITCH_DATOSPRUEBA:-false}
+      EVENTOITCH_CUENTASINICIALES: ${EVENTOITCH_CUENTASINICIALES:-false}
+      EVENTOITCH_SEEDPASSWORD: ${EVENTOITCH_SEEDPASSWORD:-}
+      SERVER_PORT: 8095
+      TZ: America/Mexico_City
+    ports:
+      - "8096:8095"
+
+volumes:
+  datos-mysql:

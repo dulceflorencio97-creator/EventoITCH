@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión | EventoITCH</title><link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head><body class="cuentas"><main><header th:replace="~{fragmentos/menu :: menu}"></header>
+<div class="acceso-layout">
+<aside class="acceso-presentacion acceso-institucional">
+<img class="logo-tecnologico" th:src="@{/images/logo-tec.png}" alt="Escudo del Instituto Tecnológico de Chilpancingo" width="330" height="488">
+<h2>Instituto Tecnológico<br>de Chilpancingo</h2>
+<p>EventoITCH</p>
+<span class="institucion-servicio">Sistema de gestión de eventos</span>
+</aside>
+<section class="acceso-tarjeta">
+<span class="acceso-antetitulo">ACCESO AL SISTEMA</span>
+<h1>Iniciar sesión</h1>
+<p class="acceso-descripcion">Ingresa a tu cuenta para continuar.</p>
+<p class="error" th:if="${error}" th:text="${error}"></p><p class="aviso" th:if="${mensaje}" th:text="${mensaje}"></p>
+<p class="error" th:if="${param.error}">Usuario o contraseña incorrectos, o cuenta inactiva.</p>
+<p th:if="${param.salir}">Sesión cerrada.</p>
+<form class="panel formulario-datos" method="post" th:action="@{/login}">
+<label for="username">Usuario</label><input id="username" name="username" required autocomplete="username">
+<label for="password">Contraseña</label><input id="password" name="password" type="password" required autocomplete="current-password">
+<button>Entrar <span aria-hidden="true">→</span></button></form>
+<p><a class="boton secundario" th:href="@{/}">Ver eventos sin iniciar sesión</a></p><p class="acceso-pie">¿Aún no tienes cuenta?<br><a th:href="@{/registro}">Registrarme como alumno</a></p>
+<p th:if="${inicial}"><a th:href="@{/configuracion-inicial}">Configurar primer administrador</a></p>
+</section></div></main></body></html>

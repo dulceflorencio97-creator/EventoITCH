@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evento | EventoITCH</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<!-- Captura los datos y los envía al controlador para validarlos y guardarlos. -->
+<main>
+<header th:replace="~{fragmentos/menu :: menu}">
+</header>
+<h1 th:text="${evento.id == null} ? 'Crear evento' : 'Editar evento'">
+</h1>
+<p class="aviso" role="status" th:if="${mensaje}" th:text="${mensaje}">
+</p>
+<p class="error" role="alert" th:if="${error}" th:text="${error}">
+</p>
+<form class="panel formulario-datos" th:action="@{/evento/guardar}" th:object="${evento}" method="post">
+<input th:if="${evento.id != null}" type="hidden" th:field="*{id}">
+<label for="titulo">Nombre del evento</label>
+<input id="titulo" type="text" th:field="*{titulo}" required maxlength="200">
+<label for="descripcion">Descripción</label>
+<textarea id="descripcion" th:field="*{descripcion}" rows="4" required maxlength="5000">
+</textarea>
+<label for="categoria">Categoría</label>
+<select id="categoria" th:field="*{categoria.id}" required>
+<option value="">Selecciona una categoría</option>
+<option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}">
+</option>
+</select>
+<label for="espacio">Espacio</label>
+<select id="espacio" th:field="*{espacio.id}" required>
+<option value="">Selecciona un espacio</option>
+<option th:each="e : ${espacios}" th:value="${e.id}" th:text="${e.nombre + ' · Capacidad ' + e.capacidad + ' · ' + e.estadoOperativo}">
+</option>
+</select>
+<label for="organizador">Nombre del organizador</label>
+<input id="organizador" type="text" th:field="*{organizador}" required maxlength="150">
+<label th:unless="${esOrganizador}" for="organizadorCuenta">Cuenta del organizador</label><select th:unless="${esOrganizador}" id="organizadorCuenta" th:field="*{organizadorUsuario.id}"><option value="">Sin asignar</option><option th:each="u : ${organizadores}" th:value="${u.id}" th:text="${u.nombre + ' ' + u.apellidos}"></option></select><label for="porcentajeAsistencia">Porcentaje mínimo de asistencia para constancia</label><select id="porcentajeAsistencia" th:field="*{porcentajeAsistencia}" required><option value="100">100%</option><option value="90">90%</option><option value="80">80%</option></select><label for="cupoMaximo">Cupo máximo</label>
+<input id="cupoMaximo" type="number" th:field="*{cupoMaximo}" required min="1">
+<label for="estado">Estado del evento</label>
+<select id="estado" th:field="*{estado}" required>
+<option value="PROGRAMADO">PROGRAMADO</option>
+<option value="EN_RIESGO">EN RIESGO</option>
+<option value="MANTENIDO">MANTENIDO</option>
+<option value="REPROGRAMADO">REPROGRAMADO</option>
+<option value="CAMBIO_UBICACION">CAMBIO UBICACION</option>
+<option value="CANCELADO">CANCELADO</option>
+<option value="FINALIZADO">FINALIZADO</option>
+</select>
+<label>
+<input type="checkbox" th:field="*{esAlAireLibre}"> Evento al aire libre</label>
+<label for="estatus">Estatus</label>
+<input id="estatus" type="text" th:value="${evento.estatus} ? 'Activo' : 'Inactivo'" readonly>
+<div class="acciones">
+<button type="submit">Guardar</button>
+<button type="submit" class="secundario" name="continuar" value="participantes">Guardar y seleccionar alumnos</button>
+<a th:href="@{/evento/listarevento}">Cancelar</a>
+</div>
+</form>
+</main>
+</body>
+</html>

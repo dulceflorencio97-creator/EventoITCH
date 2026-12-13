@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detalle de la reserva | EventoITCH</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<!-- Presenta los datos del registro sin permitir cambios. -->
+<main>
+<header th:replace="~{fragmentos/menu :: menu}">
+</header>
+<h1>Detalle de la reserva</h1>
+<section class="panel">
+<dl>
+<dt>ID</dt>
+<dd th:text="${agenda.id}">
+</dd>
+<dt>Evento</dt>
+<dd th:text="${agenda.evento.titulo}">
+</dd>
+<dt>Organizador</dt>
+<dd th:text="${agenda.evento.organizador}">
+</dd>
+<dt>Espacio</dt>
+<dd th:text="${agenda.espacio.nombre}">
+</dd>
+<dt>Ubicación</dt>
+<dd th:text="${agenda.espacio.ubicacionFisica}">
+</dd>
+<dt>Fecha</dt>
+<dd th:text="${agenda.fecha}">
+</dd>
+<dt>Hora inicial</dt>
+<dd th:text="${agenda.horaInicio}">
+</dd>
+<dt>Hora final</dt>
+<dd th:text="${agenda.horaFin}">
+</dd>
+<dt>Disponibilidad</dt>
+<dd th:text="${agenda.estadoDisponibilidad}">
+</dd>
+<dt>Estatus</dt>
+<dd th:text="${agenda.estatus} ? 'Activo' : 'Inactivo'">
+</dd>
+</dl>
+</section>
+<p>
+<a th:href="@{/agenda/listaragenda}">Volver al listado</a>
+</p>
+</main>
+</body>
+</html>

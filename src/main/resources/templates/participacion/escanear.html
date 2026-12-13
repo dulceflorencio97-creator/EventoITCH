@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registro de asistencia | EventoITCH</title><link rel="stylesheet" th:href="@{/css/estilos.css}"></head>
+<body><main><header th:replace="~{fragmentos/menu :: menu}"></header>
+<h1>Registro de asistencia</h1><section class="panel">
+<h2 th:if="${evento}" th:text="${evento}"></h2>
+<p class="aviso" role="status" th:if="${mensaje}" th:text="${mensaje}"></p>
+<p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
+<form id="registro-automatico" th:if="${token != null and error == null and mensaje == null}" method="post" th:action="@{/acceso-qr/{t}(t=${token})}">
+<p>Registrando asistencia…</p><noscript><button>Registrar asistencia</button></noscript></form>
+</section><p><a th:href="${esAdministrador or esOrganizador or esDocente} ? @{/asistencia(modo='qr')} : @{/alumno/inscripciones}">Volver</a></p>
+<script>const registro=document.getElementById('registro-automatico');if(registro)registro.requestSubmit();</script>
+</main></body></html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espacios | EventoITCH</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<!-- Muestra los filtros, los registros y los botones Ver, Editar y Eliminar. -->
+<main>
+<header th:replace="~{fragmentos/menu :: menu}">
+</header>
+<div class="encabezado">
+<h1>Espacios</h1>
+<a class="boton" th:href="@{/espacio/crearespacio}">Nuevo registro</a>
+</div>
+<p class="aviso" role="status" th:if="${mensaje}" th:text="${mensaje}">
+</p>
+<p class="error" role="alert" th:if="${error}" th:text="${error}">
+</p>
+<nav aria-label="Estado de los registros">
+<a th:href="@{/espacio/listarespacio}" th:classappend="${!inactivas} ? 'seleccionado'">Activos</a>
+<a th:href="@{/espacio/listarespacio(inactivas=true)}" th:classappend="${inactivas} ? 'seleccionado'">Inactivos</a>
+</nav>
+<form class="panel filtros" method="get" th:action="@{/espacio/listarespacio}">
+<input type="hidden" name="inactivas" th:value="${inactivas}">
+<div>
+<label for="nombre">Nombre</label>
+<input id="nombre" name="nombre" type="text" th:value="${nombre}" >
+</div>
+<div class="acciones">
+<button type="submit">Buscar</button>
+<a th:href="@{/espacio/listarespacio}">Limpiar</a>
+</div>
+</form>
+<section class="panel">
+<p th:if="${#lists.isEmpty(espacios)}">No hay resultados con estos filtros.</p>
+<div class="tabla">
+<table th:unless="${#lists.isEmpty(espacios)}">
+<thead>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Foto</th>
+<th>Tipo</th>
+<th>Capacidad</th>
+<th>Ubicación</th>
+<th>Disponibilidad</th>
+<th>Estatus</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<!-- Thymeleaf repite una fila por cada registro encontrado. -->
+<tbody>
+<tr th:each="espacio : ${espacios}">
+<td th:text="${espacio.id}">
+</td>
+<td th:text="${espacio.nombre}">
+</td>
+<td>
+<img class="foto-miniatura" th:if="${espacio.fotoLugar != null}" th:src="@{/espacio/foto/{id}(id=${espacio.id})}" alt="Foto del espacio">
+</td>
+<td th:text="${espacio.tipo}">
+</td>
+<td th:text="${espacio.capacidad}">
+</td>
+<td th:text="${espacio.ubicacionFisica}">
+</td>
+<td th:text="${espacio.estadoOperativo}">
+</td>
+<td th:text="${espacio.estatus} ? 'Activo' : 'Inactivo'"></td>
+<td>
+<div class="acciones">
+<a class="boton boton-ver" th:href="@{/espacio/detalle/{id}(id=${espacio.id})}">Ver</a>
+<a class="boton boton-editar" th:if="${!inactivas}" th:href="@{/espacio/editar/{id}(id=${espacio.id})}">Editar</a>
+<form th:if="${!inactivas}" th:action="@{/espacio/eliminar/{id}(id=${espacio.id})}" method="post">
+<button class="boton-eliminar" type="submit">Eliminar</button>
+</form>
+<form th:if="${inactivas}" th:action="@{/espacio/reactivar/{id}(id=${espacio.id})}" method="post">
+<button class="secundario" type="submit">Reactivar</button>
+</form>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</body>
+</html>

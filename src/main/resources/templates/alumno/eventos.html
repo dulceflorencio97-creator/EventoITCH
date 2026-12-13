@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventos presentes y futuros | EventoITCH</title><link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head><body><main><header th:replace="~{fragmentos/menu :: menu}"></header><h1>Eventos presentes y futuros</h1>
+<p class="error" th:if="${error}" th:text="${error}"></p><p class="aviso" th:if="${mensaje}" th:text="${mensaje}"></p>
+<section class="panel tabla"><p th:if="${#lists.isEmpty(sesiones)}">No hay eventos programados.</p>
+<table th:unless="${#lists.isEmpty(sesiones)}"><thead><tr><th>Evento</th><th>Descripción</th><th>Espacio</th><th>Fecha</th><th>Horario</th><th></th></tr></thead>
+<tbody><tr th:each="a : ${sesiones}"><td th:text="${a.evento.titulo}"></td><td th:text="${a.evento.descripcion}"></td>
+<td th:text="${a.espacio.nombre}"></td><td th:text="${#temporals.format(a.fecha,'dd/MM/yyyy')}"></td>
+<td th:text="${a.horaInicio + ' – ' + a.horaFin}"></td>
+<td><form th:if="${usuario.tipoUsuario.nombre == 'ESTUDIANTE' and a.evento.estado != 'FINALIZADO'}" method="post" th:action="@{/alumno/inscribir/{id}(id=${a.evento.id})}"><button>Inscribirme</button></form><form th:if="${esDocente and a.evento.estado != 'FINALIZADO'}" method="post" th:action="@{/alumno/solicitar/{id}(id=${a.evento.id})}"><button>Solicitar participación</button></form></td>
+</tr></tbody></table></section></main></body></html>

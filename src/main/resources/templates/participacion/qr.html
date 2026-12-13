@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pase QR | EventoITCH</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body><main>
+<header th:replace="~{fragmentos/menu :: menu}"></header>
+<h1>Pase QR</h1>
+<section class="panel">
+<p th:unless="${registroPropio}">Presenta este pase al responsable del evento. Puede escanearlo con la cámara de su teléfono para registrar tu asistencia.</p><p th:if="${registroPropio}">Puedes registrar tu propia asistencia con este QR, durante el horario del evento, o presentarlo al responsable.</p><p th:if="${registroPropio}"><a class="boton" th:href="@{/acceso-qr/{t}(t=${pase.token()})}">Registrar mi asistencia con este QR</a></p>
+<img alt="QR de acceso" width="240" height="240" th:src="${'data:image/png;base64,' + pase.imagen()}">
+<p th:text="${pase.token()}"></p>
+<p th:text="${'Vence: ' + #temporals.format(pase.vence(), 'dd/MM/yyyy HH:mm')}"></p>
+<p class="nota">Este pase es personal y corresponde a una sola inscripción. Sirve para las sesiones del evento; solo se cuenta una asistencia por día.</p>
+</section>
+<p th:if="${volver != null}"><a th:href="@{${volver}}">Volver</a></p>
+<p th:unless="${volver != null}"><a th:href="@{/participacion/{e}(e=${eventoId})}">Volver a Participación</a></p>
+</main></body></html>

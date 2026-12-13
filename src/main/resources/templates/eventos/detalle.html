@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detalle del evento | EventoITCH</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<!-- Presenta los datos del registro sin permitir cambios. -->
+<main>
+<header th:replace="~{fragmentos/menu :: menu}">
+</header>
+<h1>Detalle del evento</h1>
+<p><a class="boton" th:href="@{/participacion/{e}(e=${evento.id})}">Participación</a></p>
+<p><a class="boton" th:href="@{/participacion/{e}/asistencia(e=${evento.id})}">Lista de asistencia</a></p>
+<section class="panel">
+<dl>
+<dt>Fechas del evento</dt>
+<dd th:if="${periodo != null}" th:text="${'Del ' + #temporals.format(periodo.desde, 'dd/MM/yyyy') + ' al ' + #temporals.format(periodo.hasta, 'dd/MM/yyyy')}"></dd>
+<dd th:if="${periodo == null}">Sin fechas programadas en Agenda.</dd>
+<dt>ID</dt>
+<dd th:text="${evento.id}">
+</dd>
+<dt>Nombre</dt>
+<dd th:text="${evento.titulo}">
+</dd>
+<dt>Descripción</dt>
+<dd th:text="${evento.descripcion}">
+</dd>
+<dt>Categoría</dt>
+<dd th:text="${evento.categoria.nombre}">
+</dd>
+<dt>Espacio</dt>
+<dd th:text="${evento.espacio.nombre}">
+</dd>
+<dt>Ubicación</dt>
+<dd th:text="${evento.espacio.ubicacionFisica}">
+</dd>
+<dt>Organizador</dt>
+<dd th:text="${evento.organizador}">
+</dd>
+<dt>Porcentaje mínimo para constancia</dt><dd th:text="${evento.porcentajeAsistencia + '%'}"></dd><dt>Cupo máximo</dt>
+<dd th:text="${evento.cupoMaximo}">
+</dd>
+<dt>Al aire libre</dt>
+<dd th:text="${evento.esAlAireLibre}">
+</dd>
+<dt>Estado</dt>
+<dd th:text="${evento.estado}">
+</dd>
+<dt>Estatus</dt>
+<dd th:text="${evento.estatus} ? 'Activo' : 'Inactivo'">
+</dd>
+</dl>
+</section>
+<p>
+<a th:href="@{/evento/listarevento}">Volver al listado</a>
+</p>
+</main>
+</body>
+</html>

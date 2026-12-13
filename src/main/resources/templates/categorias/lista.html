@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Categorías | EventoITCH</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<!-- Muestra los filtros, los registros y los botones Ver, Editar y Eliminar. -->
+<main>
+<header th:replace="~{fragmentos/menu :: menu}">
+</header>
+<div class="encabezado">
+<h1>Categorías</h1>
+<a class="boton" th:href="@{/categoria/crearcategoria}">Nuevo registro</a>
+</div>
+<p class="aviso" role="status" th:if="${mensaje}" th:text="${mensaje}">
+</p>
+<p class="error" role="alert" th:if="${error}" th:text="${error}">
+</p>
+<nav aria-label="Estado de los registros">
+<a th:href="@{/categoria/listarcategoria}" th:classappend="${!inactivas} ? 'seleccionado'">Activos</a>
+<a th:href="@{/categoria/listarcategoria(inactivas=true)}" th:classappend="${inactivas} ? 'seleccionado'">Inactivos</a>
+</nav>
+<form class="panel filtros" method="get" th:action="@{/categoria/listarcategoria}">
+<input type="hidden" name="inactivas" th:value="${inactivas}">
+<div>
+<label for="id">ID</label>
+<input id="id" name="id" type="number" th:value="${id}" min="1">
+</div>
+<div>
+<label for="nombre">Nombre</label>
+<input id="nombre" name="nombre" type="text" th:value="${nombre}" >
+</div>
+<div class="acciones">
+<button type="submit">Buscar</button>
+<a th:href="@{/categoria/listarcategoria}">Limpiar</a>
+</div>
+</form>
+<section class="panel">
+<p th:if="${#lists.isEmpty(categorias)}">No hay resultados con estos filtros.</p>
+<div class="tabla">
+<table th:unless="${#lists.isEmpty(categorias)}">
+<thead>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Descripción</th>
+<th>Color</th>
+<th>Estatus</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<!-- Thymeleaf repite una fila por cada registro encontrado. -->
+<tbody>
+<tr th:each="categoria : ${categorias}">
+<td th:text="${categoria.id}">
+</td>
+<td th:text="${categoria.nombre}">
+</td>
+<td th:text="${categoria.descripcion}">
+</td>
+<td th:text="${categoria.colorIdentificador}">
+</td>
+<td th:text="${categoria.estatus} ? 'Activo' : 'Inactivo'"></td>
+<td>
+<div class="acciones">
+<a class="boton boton-ver" th:href="@{/categoria/detalle/{id}(id=${categoria.id})}">Ver</a>
+<a class="boton boton-editar" th:if="${!inactivas}" th:href="@{/categoria/editar/{id}(id=${categoria.id})}">Editar</a>
+<form th:if="${!inactivas}" th:action="@{/categoria/eliminar/{id}(id=${categoria.id})}" method="post">
+<button class="boton-eliminar" type="submit">Eliminar</button>
+</form>
+<form th:if="${inactivas}" th:action="@{/categoria/reactivar/{id}(id=${categoria.id})}" method="post">
+<button class="secundario" type="submit">Reactivar</button>
+</form>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</body>
+</html>

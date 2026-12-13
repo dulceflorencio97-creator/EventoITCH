@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistencia de alumnos | EventoITCH</title><link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head><body><main><header th:replace="~{fragmentos/menu :: menu}"></header><h1>Asistencia de alumnos</h1><p class="aviso" role="status" th:if="${mensaje}" th:text="${mensaje}"></p><p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
+<form class="panel" method="get" th:action="@{/docente/asistencias}">
+<label>Nombre del alumno</label><input name="nombre" th:value="${nombre}">
+<label>Número de control</label><input name="matricula" th:value="${matricula}">
+<label>Evento</label><input name="evento" th:value="${evento}">
+<button>Buscar</button><a th:href="@{/docente/asistencias}">Limpiar</a></form>
+<section class="panel tabla"><p th:if="${#lists.isEmpty(inscripciones)}">No hay resultados.</p>
+<table th:unless="${#lists.isEmpty(inscripciones)}"><thead><tr><th>Número de control</th><th>Alumno</th><th>Evento</th><th>Inscripción</th><th>Asistencia</th><th>Entrada</th><th>Historial por sesiones</th><th>Registrar asistencia</th></tr></thead>
+<tbody><tr th:each="i : ${inscripciones}" th:with="a=${entradas[i.id]}"><td th:text="${i.matricula}"></td><td th:text="${i.estudiante}"></td><td th:text="${i.evento.titulo}"></td><td th:text="${i.estado}"></td>
+<td th:text="${a != null ? 'Presente' : i.estado == 'INSCRITO' ? 'Sin asistencia registrada' : 'No aplica'}"></td><td th:text="${a != null ? #temporals.format(a.fechaHoraEntrada,'dd/MM/yyyy HH:mm') : '—'}"></td><td><strong th:text="${#numbers.formatDecimal(porcentajes[i.id],1,1)+'%'}"></strong><ul><li th:each="h : ${historial[i.id]}" th:text="${h.agenda.fecha + ' ' + h.agenda.horaInicio + ' · ' + (h.presente ? 'Presente' : 'Ausente')}"></li></ul></td><td><form th:if="${i.estado == 'INSCRITO' and !#lists.isEmpty(sesionesAbiertas[i.id])}" method="post" th:action="@{/docente/asistencias/{id}(id=${i.id})}"><label th:for="${'sesion-' + i.id}">Sesión de hoy</label><select th:id="${'sesion-' + i.id}" name="agendaId" required><option th:each="s : ${sesionesAbiertas[i.id]}" th:value="${s.id}" th:text="${#temporals.format(s.fecha,'dd/MM/yyyy') + ' · ' + #temporals.format(s.horaInicio,'HH:mm') + ' a ' + #temporals.format(s.horaFin,'HH:mm')}"></option></select><button>Registrar asistencia</button></form><span th:if="${i.estado == 'INSCRITO' and #lists.isEmpty(sesionesAbiertas[i.id])}">Fuera de horario</span><span th:if="${i.estado != 'INSCRITO'}">No aplica</span></td></tr></tbody></table>
+</section></main></body></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis inscripciones y asistencia | EventoITCH</title><link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head><body><main><header th:replace="~{fragmentos/menu :: menu}"></header><h1 th:text="${esInvitado ? 'Mis inscripciones' : 'Mis inscripciones y asistencia'}"></h1>
+<p class="error" th:if="${error}" th:text="${error}"></p><p class="aviso" th:if="${mensaje}" th:text="${mensaje}"></p>
+<section class="panel tabla"><p th:if="${#lists.isEmpty(inscripciones)}">No tienes inscripciones.</p>
+<table th:unless="${#lists.isEmpty(inscripciones)}"><thead><tr><th>Evento</th><th>Estado</th><th th:unless="${esInvitado}">Asistencia</th><th>Acciones</th></tr></thead>
+<tbody><tr th:each="i : ${inscripciones}" th:with="entrada=${entradas[i.id]}">
+<td th:text="${i.evento.titulo}"></td><td th:text="${i.estado}"></td>
+<td th:unless="${esInvitado}"><p th:text="${diasAsistencia[i.id].asistidos + ' de ' + diasAsistencia[i.id].programados + ' días asistidos · Necesitas ' + diasAsistencia[i.id].necesarios + ' asistencias'}"></p><strong th:text="${#numbers.formatDecimal(porcentajes[i.id],1,1) + '%'}"></strong><ul><li th:each="h : ${historial[i.id]}" th:text="${h.agenda.fecha + ' ' + h.agenda.horaInicio + ' · ' + (h.presente ? 'Presente' : 'Ausente')}"></li></ul><span th:if="${entrada == null}">Sin asistencia</span><span th:if="${entrada != null}" th:text="${#temporals.format(entrada.fechaHoraEntrada,'dd/MM/yyyy HH:mm')}"></span></td>
+<td><div class="acciones"><div class="asistencia-propia" th:if="${esAlumno and i.estado == 'INSCRITO'}">
+<p class="aviso" th:if="${#sets.contains(registradasHoy,i.id)}">Tu asistencia de hoy ya está registrada.</p>
+<p class="nota" th:if="${#lists.isEmpty(sesionesPropias[i.id]) and !#sets.contains(registradasHoy,i.id)}">La asistencia se habilita el día del evento, desde 30 minutos antes hasta la hora final.</p>
+<details th:attr="name=${'mi-asistencia-'+i.id}"><summary class="boton secundario">Registrar mi asistencia manual</summary>
+<form th:action="@{/alumno/asistencia/manual/{id}(id=${i.id})}" method="post">
+<label th:for="${'manual-propia-'+i.id}">Sesión de hoy</label><select th:id="${'manual-propia-'+i.id}" name="agendaId" required th:disabled="${#lists.isEmpty(sesionesPropias[i.id]) or #sets.contains(registradasHoy,i.id)}"><option value="">Selecciona la sesión</option><option th:each="s : ${sesionesPropias[i.id]}" th:value="${s.id}" th:text="${#temporals.format(s.fecha,'dd/MM/yyyy')+' · '+#temporals.format(s.horaInicio,'HH:mm')+' a '+#temporals.format(s.horaFin,'HH:mm')}"></option></select>
+<button th:disabled="${#lists.isEmpty(sesionesPropias[i.id]) or #sets.contains(registradasHoy,i.id)}">Confirmar mi asistencia manual</button></form></details>
+<details th:attr="name=${'mi-asistencia-'+i.id}"><summary class="boton secundario">Registrar mi asistencia con QR</summary>
+<form th:action="@{/alumno/asistencia/qr/{id}(id=${i.id})}" method="post">
+<label th:for="${'qr-sesion-'+i.id}">Sesión de hoy</label><select th:id="${'qr-sesion-'+i.id}" name="agendaId" required th:disabled="${#lists.isEmpty(sesionesPropias[i.id]) or #sets.contains(registradasHoy,i.id)}"><option value="">Selecciona la sesión</option><option th:each="s : ${sesionesPropias[i.id]}" th:value="${s.id}" th:text="${#temporals.format(s.fecha,'dd/MM/yyyy')+' · '+#temporals.format(s.horaInicio,'HH:mm')+' a '+#temporals.format(s.horaFin,'HH:mm')}"></option></select>
+<label th:for="${'qr-propio-'+i.id}">Enlace o código de tu QR</label><input th:id="${'qr-propio-'+i.id}" name="token" type="text" required maxlength="2048" placeholder="Pega el enlace de tu QR" th:disabled="${#lists.isEmpty(sesionesPropias[i.id]) or #sets.contains(registradasHoy,i.id)}">
+<button th:disabled="${#lists.isEmpty(sesionesPropias[i.id]) or #sets.contains(registradasHoy,i.id)}">Confirmar mi asistencia por QR</button></form></details>
+</div>
+<form th:if="${i.estado == 'INSCRITO' and #lists.contains(permitidas,i.id)}" method="post" th:action="@{/alumno/qr/{id}(id=${i.id})}"><button>Mi QR</button></form>
+<form th:if="${i.estado != 'CANCELADO' and entrada == null and !esDocente}" method="post" th:action="@{/alumno/cancelar/{id}(id=${i.id})}"><button>Cancelar inscripción</button></form>
+<form th:if="${entrada != null and porcentajes[i.id] >= i.evento.porcentajeAsistencia and i.evento.estado != 'CANCELADO' and #lists.contains(permitidas,i.id)}" method="post" th:action="@{/alumno/constancia/{id}(id=${i.id})}" target="_blank"><button>Ver y descargar constancia</button></form>
+</div></td></tr></tbody></table></section></main></body></html>

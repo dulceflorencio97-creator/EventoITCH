@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de asistencia | EventoITCH</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body><main>
+<header th:replace="~{fragmentos/menu :: menu}"></header>
+<h1>Lista de asistencia</h1>
+<h2 th:text="${evento.titulo}"></h2>
+<p><a class="boton" th:href="@{/participacion/{e}(e=${evento.id})}">Gestionar participación</a></p>
+<section class="panel">
+<p th:text="${'Registros: ' + #lists.size(inscripciones) + ' · Asistencias registradas: ' + #maps.size(entradas)}"></p>
+<p th:if="${#lists.isEmpty(inscripciones)}">Este evento todavía no tiene inscripciones.</p>
+<div class="tabla" th:unless="${#lists.isEmpty(inscripciones)}">
+<table>
+<thead><tr><th>Matrícula</th><th>Estudiante</th><th>Inscripción</th><th>Asistencia</th><th>Entrada</th><th>Método</th><th>Porcentaje e historial</th></tr></thead>
+<tbody>
+<tr th:each="i : ${inscripciones}" th:with="entrada=${entradas[i.id]}">
+<td th:text="${i.matricula}"></td>
+<td th:text="${i.estudiante}"></td>
+<td th:text="${i.estado.replace('_', ' ')}"></td>
+<td th:text="${entrada != null ? 'Presente' : (i.estado == 'INSCRITO' ? 'Sin asistencia registrada' : 'No aplica')}"></td>
+<td th:text="${entrada != null ? #temporals.format(entrada.fechaHoraEntrada, 'dd/MM/yyyy HH:mm') : '—'}"></td>
+<td th:text="${entrada != null ? entrada.metodoValidacion : '—'}"></td><td><strong th:text="${#numbers.formatDecimal(porcentajes[i.id],1,1)+'%'}"></strong><ul><li th:each="h : ${historial[i.id]}" th:text="${h.agenda.fecha + ' ' + h.agenda.horaInicio + ' · ' + (h.presente ? 'Presente' : 'Ausente')}"></li></ul></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<p><a th:href="@{/evento/listarevento}">Volver a Eventos</a></p>
+</main></body>
+</html>

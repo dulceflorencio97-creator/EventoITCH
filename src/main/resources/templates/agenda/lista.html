@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda | EventoITCH</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<!-- Muestra los filtros, los registros y los botones Ver, Editar y Eliminar. -->
+<main>
+<header th:replace="~{fragmentos/menu :: menu}">
+</header>
+<div class="encabezado">
+<h1>Agenda</h1>
+<a class="boton" th:href="@{/agenda/crearagenda}">Nuevo registro</a>
+</div>
+<p class="aviso" role="status" th:if="${mensaje}" th:text="${mensaje}">
+</p>
+<p class="error" role="alert" th:if="${error}" th:text="${error}">
+</p>
+<nav aria-label="Estado de los registros">
+<a th:href="@{/agenda/listaragenda}" th:classappend="${!inactivas} ? 'seleccionado'">Activos</a>
+<a th:href="@{/agenda/listaragenda(inactivas=true)}" th:classappend="${inactivas} ? 'seleccionado'">Inactivos</a>
+</nav>
+<form class="panel filtros" method="get" th:action="@{/agenda/listaragenda}">
+<input type="hidden" name="inactivas" th:value="${inactivas}">
+<div>
+<label for="fecha">Fecha específica</label>
+<input id="fecha" name="fecha" type="date" th:value="${fecha}" >
+</div>
+<div>
+<label for="desde">Desde la fecha</label>
+<input id="desde" name="desde" type="date" th:value="${desde}" >
+</div>
+<div>
+<label for="hasta">Hasta la fecha</label>
+<input id="hasta" name="hasta" type="date" th:value="${hasta}" >
+</div>
+<div>
+<label for="hora">Hora específica</label>
+<input id="hora" name="hora" type="time" th:value="${hora}" >
+</div>
+<div>
+<label for="inicio">Desde la hora</label>
+<input id="inicio" name="inicio" type="time" th:value="${inicio}" >
+</div>
+<div>
+<label for="fin">Hasta la hora</label>
+<input id="fin" name="fin" type="time" th:value="${fin}" >
+</div>
+<div>
+<label for="evento">Nombre del evento</label>
+<input id="evento" name="evento" type="text" th:value="${evento}" >
+</div>
+<div>
+<label for="espacio">Nombre del espacio</label>
+<input id="espacio" name="espacio" type="text" th:value="${espacio}" >
+</div>
+<div class="acciones">
+<button type="submit">Buscar</button>
+<a th:href="@{/agenda/listaragenda}">Limpiar</a>
+</div>
+</form>
+<section class="panel">
+<p th:if="${#lists.isEmpty(reservas)}">No hay resultados con estos filtros.</p>
+<div class="tabla">
+<table th:unless="${#lists.isEmpty(reservas)}">
+<thead>
+<tr>
+<th>ID</th>
+<th>Evento</th>
+<th>Espacio</th>
+<th>Fecha</th>
+<th>Inicio</th>
+<th>Fin</th>
+<th>Disponibilidad</th>
+<th>Estatus</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<!-- Thymeleaf repite una fila por cada registro encontrado. -->
+<tbody>
+<tr th:each="reserva : ${reservas}">
+<td th:text="${reserva.id}">
+</td>
+<td th:text="${reserva.evento.titulo}">
+</td>
+<td th:text="${reserva.espacio.nombre}">
+</td>
+<td th:text="${reserva.fecha}">
+</td>
+<td th:text="${reserva.horaInicio}">
+</td>
+<td th:text="${reserva.horaFin}">
+</td>
+<td th:text="${reserva.estadoDisponibilidad}"></td>
+<td th:text="${reserva.estatus} ? 'Activo' : 'Inactivo'"></td>
+<td>
+<div class="acciones">
+<a class="boton boton-ver" th:href="@{/agenda/detalle/{id}(id=${reserva.id})}">Ver</a>
+<a class="boton boton-editar" th:if="${!inactivas}" th:href="@{/agenda/editar/{id}(id=${reserva.id})}">Editar</a>
+<form th:if="${!inactivas}" th:action="@{/agenda/eliminar/{id}(id=${reserva.id})}" method="post">
+<button class="boton-eliminar" type="submit">Eliminar</button>
+</form>
+<form th:if="${inactivas}" th:action="@{/agenda/reactivar/{id}(id=${reserva.id})}" method="post">
+<button class="secundario" type="submit">Reactivar</button>
+</form>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</body>
+</html>

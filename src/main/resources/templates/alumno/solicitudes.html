@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis solicitudes | EventoITCH</title><link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head><body><main><header th:replace="~{fragmentos/menu :: menu}"></header><h1>Mis solicitudes de participación</h1>
+<p class="error" th:if="${error}" th:text="${error}"></p><p class="aviso" th:if="${mensaje}" th:text="${mensaje}"></p>
+<section class="panel"><p th:if="${#lists.isEmpty(solicitudes)}">No tienes solicitudes.</p>
+<table th:unless="${#lists.isEmpty(solicitudes)}"><thead><tr><th>Evento</th><th>Fecha de solicitud</th><th>Estado</th></tr></thead>
+<tbody><tr th:each="s : ${solicitudes}"><td th:text="${s.evento.titulo}"></td><td th:text="${#temporals.format(s.fecha,'dd/MM/yyyy HH:mm')}"></td><td th:text="${s.estado}"></td></tr></tbody></table>
+</section></main></body></html>

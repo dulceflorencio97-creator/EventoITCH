@@ -1,0 +1,15 @@
+target/
+.git/
+.settings/
+.mvn/
+.classpath
+.project
+.factorypath
+*.log
+*.cmd
+
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+
