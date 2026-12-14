@@ -52,4 +52,5 @@ Este Compose sirve para desarrollo y demostración. Antes de usar datos reales, 
 - `src/test`: pruebas automatizadas existentes.
 - `Dockerfile` y `docker-compose.yml`: configuración de contenedores.
 - `docs/Documentacion_Final_EventoITCH.docx`: documentación del proyecto.
+- `docs/Despliegue_Railway.md`: guía para publicar la aplicación y conectar MySQL en Railway.
 
